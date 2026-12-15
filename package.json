@@ -1,0 +1,364 @@
+{
+  "name": "codeforces-trainer",
+  "displayName": "Codeforces Trainer",
+  "description": "Browse, submit, translate and train Codeforces problems with persistent weak-tag recommendations.",
+  "version": "0.4.0",
+  "publisher": "local",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yxhao146/codeforces-trainer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yxhao146/codeforces-trainer/issues"
+  },
+  "homepage": "https://github.com/yxhao146/codeforces-trainer#readme",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:codeforcesTrainer.launcher"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeforcesTrainer",
+          "title": "Codeforces",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeforcesTrainer": [
+        {
+          "id": "codeforcesTrainer.launcher",
+          "name": "打开主页面",
+          "type": "webview",
+          "contextualTitle": "Codeforces Trainer"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codeforcesTrainer.openDashboard",
+        "title": "Codeforces: 打开主页面",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "codeforcesTrainer.searchProblems",
+        "title": "Codeforces: 搜索题目",
+        "icon": "$(search)"
+      },
+      {
+        "command": "codeforcesTrainer.openProblem",
+        "title": "Codeforces: 打开题目"
+      },
+      {
+        "command": "codeforcesTrainer.submit",
+        "title": "Codeforces: 提交当前文件",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "codeforcesTrainer.refreshContests",
+        "title": "Codeforces: 刷新近期比赛",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codeforcesTrainer.refreshRecommendations",
+        "title": "Codeforces: 刷新推荐题目",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codeforcesTrainer.configureRecommendationRating",
+        "title": "Codeforces: 设置推荐 Rating 范围",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "codeforcesTrainer.clearRecommendations",
+        "title": "Codeforces: 清空推荐题目",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "codeforcesTrainer.refreshAbilities",
+        "title": "Codeforces: 刷新能力画像",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "codeforcesTrainer.setHandle",
+        "title": "Codeforces: 设置用户名",
+        "icon": "$(account)"
+      },
+      {
+        "command": "codeforcesTrainer.setDeepSeekKey",
+        "title": "Codeforces: 设置 DeepSeek API Key"
+      },
+      {
+        "command": "codeforcesTrainer.clearDeepSeekKey",
+        "title": "Codeforces: 清除 DeepSeek API Key"
+      },
+      {
+        "command": "codeforcesTrainer.setDeepLKey",
+        "title": "Codeforces: 设置 DeepL API Key"
+      },
+      {
+        "command": "codeforcesTrainer.clearDeepLKey",
+        "title": "Codeforces: 清除 DeepL API Key"
+      },
+      {
+        "command": "codeforcesTrainer.setSession",
+        "title": "Codeforces: 设置登录会话"
+      },
+      {
+        "command": "codeforcesTrainer.importSessionClipboard",
+        "title": "Codeforces: 从剪贴板导入登录会话"
+      },
+      {
+        "command": "codeforcesTrainer.copyBrowserToken",
+        "title": "Codeforces: 复制浏览器桥接令牌"
+      },
+      {
+        "command": "codeforcesTrainer.browserStatus",
+        "title": "Codeforces: 查看浏览器辅助状态"
+      },
+      {
+        "command": "codeforcesTrainer.clearSession",
+        "title": "Codeforces: 清除登录会话"
+      },
+      {
+        "command": "codeforcesTrainer.openSubmissionPage",
+        "title": "Codeforces: 打开网页提交"
+      },
+      {
+        "command": "codeforcesTrainer.runRatingBacktest",
+        "title": "Codeforces: 回测能力 Rating 模型"
+      },
+      {
+        "command": "codeforcesTrainer.startVirtualContest",
+        "title": "Codeforces: 开始训练题模拟赛"
+      },
+      {
+        "command": "codeforcesTrainer.registerContest",
+        "title": "Codeforces: 报名真实比赛"
+      },
+      {
+        "command": "codeforcesTrainer.startOfficialVirtualContest",
+        "title": "Codeforces: 开始官网虚拟比赛"
+      },
+      {
+        "command": "codeforcesTrainer.enterLiveContest",
+        "title": "Codeforces: 进入真实比赛"
+      },
+      {
+        "command": "codeforcesTrainer.refreshVirtualPerformance",
+        "title": "Codeforces: 刷新虚拟赛得分与 Rating 估算"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codeforcesTrainer.importSessionClipboard",
+        "key": "ctrl+alt+i"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "codeforcesTrainer.submit",
+          "when": "editorTextFocus",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Codeforces Trainer",
+      "properties": {
+        "codeforcesTrainer.handle": {
+          "type": "string",
+          "default": "",
+          "description": "Codeforces 用户名，用于 Rating、提交记录和评测状态。"
+        },
+        "codeforcesTrainer.defaultRating": {
+          "type": "number",
+          "default": 1200,
+          "minimum": 800,
+          "maximum": 3500,
+          "description": "用户尚无 Rating 时使用的推荐基准分。"
+        },
+        "codeforcesTrainer.submissionLimit": {
+          "type": "number",
+          "default": 1000,
+          "minimum": 100,
+          "maximum": 10000,
+          "description": "能力画像分析的最近提交记录数。"
+        },
+        "codeforcesTrainer.recommendation.ratingLowerOffset": {
+          "type": "number",
+          "default": -100,
+          "minimum": -3500,
+          "maximum": 3500,
+          "description": "推荐题的最低 Rating 相对当前 Rating 的偏移。例如 -100 表示最低为当前 Rating - 100，0 表示不低于当前 Rating。"
+        },
+        "codeforcesTrainer.recommendation.ratingUpperOffset": {
+          "type": "number",
+          "default": 300,
+          "minimum": -3500,
+          "maximum": 3500,
+          "description": "推荐题的最高 Rating 相对当前 Rating 的偏移。例如 300 表示最高为当前 Rating + 300。修改后需手动刷新推荐。"
+        },
+        "codeforcesTrainer.recommendation.llmEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "使用已配置的 DeepSeek API Key，对基础算法生成的候选题进行重排并生成个性化理由；失败时自动回退基础算法。"
+        },
+        "codeforcesTrainer.recommendation.goal": {
+          "type": "string",
+          "default": "",
+          "maxLength": 200,
+          "description": "可选的自然语言训练目标，例如：巩固二分边界，题目由易到难。仅在下一次手动刷新推荐时使用。"
+        },
+        "codeforcesTrainer.rating.orderedTagPriority": {
+          "type": "boolean",
+          "default": false,
+          "description": "将题目标签数组顺序视为主辅优先级，并按 1、0.5、0.25… 归一化分配 Rating 权重。仅在确认顺序具有主辅语义时开启；默认所有标签等权。修改后需手动刷新能力画像。"
+        },
+        "codeforcesTrainer.language": {
+          "type": "string",
+          "default": "54",
+          "enum": [
+            "54",
+            "89",
+            "61",
+            "73",
+            "65",
+            "87"
+          ],
+          "enumDescriptions": [
+            "GNU C++17",
+            "GNU C++20",
+            "GNU C++11",
+            "Python 3",
+            "PyPy 3",
+            "Java 21"
+          ],
+          "description": "网站提交的 programTypeId。"
+        },
+        "codeforcesTrainer.translation.target": {
+          "type": "string",
+          "default": "zh-CN",
+          "description": "题面翻译目标语言，例如 zh-CN、en、ja。"
+        },
+        "codeforcesTrainer.translation.deepSeekModel": {
+          "type": "string",
+          "default": "deepseek-flash",
+          "enum": [
+            "deepseek-v4-pro",
+            "deepseek-flash"
+          ],
+          "enumDescriptions": [
+            "优先翻译质量，适合完整算法题语境理解",
+            "优先响应速度，适合快速查看题面"
+          ],
+          "description": "DeepSeek 翻译模型。修改后请重新翻译题面。"
+        },
+        "codeforcesTrainer.translation.endpoint": {
+          "type": "string",
+          "default": "https://api.mymemory.translated.net/get",
+          "description": "MyMemory 最后备用引擎的兼容 GET 翻译接口。"
+        },
+        "codeforcesTrainer.translation.email": {
+          "type": "string",
+          "default": "",
+          "description": "可选 MyMemory 邮箱，用于提升公共翻译配额。"
+        },
+        "codeforcesTrainer.upcomingContestCount": {
+          "type": "number",
+          "default": 12,
+          "minimum": 1,
+          "maximum": 50,
+          "description": "近期比赛视图显示的数量。"
+        },
+        "codeforcesTrainer.rating.halfLifeDays": {
+          "type": "number",
+          "default": 180,
+          "minimum": 0,
+          "maximum": 3650,
+          "description": "能力 Rating 的证据半衰期（天），0 表示关闭时间衰减。修改后请手动刷新画像。"
+        },
+        "codeforcesTrainer.runner.timeoutMs": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 500,
+          "maximum": 60000,
+          "description": "本地每组样例的运行超时（毫秒），编译至少使用 20 秒。"
+        },
+        "codeforcesTrainer.runner.cppCommand": {
+          "type": "string",
+          "default": "g++",
+          "description": "本地 C++ 编译器命令或绝对路径。"
+        },
+        "codeforcesTrainer.runner.pythonCommand": {
+          "type": "string",
+          "default": "python",
+          "description": "本地 Python 3 解释器命令或绝对路径。"
+        },
+        "codeforcesTrainer.runner.pypyCommand": {
+          "type": "string",
+          "default": "pypy3",
+          "description": "本地 PyPy 3 解释器命令或绝对路径。"
+        },
+        "codeforcesTrainer.runner.javacCommand": {
+          "type": "string",
+          "default": "javac",
+          "description": "本地 Java 编译器命令或绝对路径。"
+        },
+        "codeforcesTrainer.runner.javaCommand": {
+          "type": "string",
+          "default": "java",
+          "description": "本地 Java 运行时命令或绝对路径。"
+        },
+        "codeforcesTrainer.network.proxy": {
+          "type": "string",
+          "default": "",
+          "description": "Codeforces API 与网页读取使用的 HTTP/HTTPS 代理，例如 http://127.0.0.1:7890。留空时使用 VS Code 的 http.proxy；Edge 辅助扩展仍使用浏览器自身网络设置。"
+        },
+        "codeforcesTrainer.browserUserAgent": {
+          "type": "string",
+          "default": "",
+          "description": "可选浏览器 User-Agent。Cloudflare 拦截时，与完整浏览器 Cookie 配套填写。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true});require('fs').rmSync('out',{recursive:true,force:true})\"",
+    "compile": "node esbuild.config.mjs && tsc --noEmit",
+    "watch": "node esbuild.config.mjs --watch",
+    "test": "npm run compile && node --test out/tests/*.test.js",
+    "test:clion": "npm run compile:clion && node clion/scripts/smoke-test.mjs",
+    "compile:clion": "tsc -p tsconfig.clion.json --noEmit && node clion/scripts/build-backend.mjs --no-runtime",
+    "package": "node esbuild.config.mjs --production",
+    "package:vsix": "npm run package && node -e \"require('fs').mkdirSync('release/packages',{recursive:true})\" && vsce package --out release/packages/",
+    "package:clion": "node clion/scripts/package.mjs",
+    "package:release": "npm run package:vsix && npm run package:clion && python release/build_share_package.py"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "sanitize-html": "^2.14.0",
+    "undici": "^6.29.2",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "@types/sanitize-html": "^2.13.0",
+    "@types/vscode": "^1.96.0",
+    "@types/ws": "^8.18.2",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

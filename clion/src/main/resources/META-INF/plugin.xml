@@ -1,0 +1,36 @@
+<idea-plugin>
+    <id>local.codeforces.trainer.clion</id>
+    <name>Codeforces Trainer for CLion</name>
+    <vendor>local</vendor>
+    <description><![CDATA[
+        Browse, translate and submit Codeforces problems, run samples, review mistakes and train with persistent recommendations in CLion.
+        The Windows x64 distribution includes its private Node.js runtime. Problem statements and submissions require network access and an optional Edge bridge.
+    ]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Codeforces Trainer" anchor="right" icon="/icons/codeforces.svg"
+                    factoryClass="local.codeforces.trainer.TrainerToolWindowFactory"/>
+        <applicationConfigurable id="codeforcesTrainer" displayName="Codeforces Trainer"
+                                 instance="local.codeforces.trainer.TrainerConfigurable"/>
+        <notificationGroup id="Codeforces Trainer" displayType="BALLOON"/>
+
+    </extensions>
+    <actions>
+        <group id="CodeforcesTrainer.Actions" text="Codeforces Trainer" popup="true" icon="/icons/codeforces.svg">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="CodeforcesTrainer.OpenDashboard" class="local.codeforces.trainer.TrainerCommandAction$OpenDashboard" text="打开主页面"/>
+            <action id="CodeforcesTrainer.SearchProblems" class="local.codeforces.trainer.TrainerCommandAction$SearchProblems" text="搜索题目"/>
+            <action id="CodeforcesTrainer.Submit" class="local.codeforces.trainer.TrainerCommandAction$SubmitCurrentFile" text="提交当前文件"/>
+            <action id="CodeforcesTrainer.RefreshRecommendations" class="local.codeforces.trainer.TrainerCommandAction$RefreshRecommendations" text="生成新训练计划"/>
+            <separator/>
+            <action id="CodeforcesTrainer.SetDeepSeekKey" class="local.codeforces.trainer.TrainerCommandAction$SetDeepSeekKey" text="设置 DeepSeek API Key"/>
+            <action id="CodeforcesTrainer.ClearDeepSeekKey" class="local.codeforces.trainer.TrainerCommandAction$ClearDeepSeekKey" text="清除 DeepSeek API Key"/>
+            <action id="CodeforcesTrainer.SetDeepLKey" class="local.codeforces.trainer.TrainerCommandAction$SetDeepLKey" text="设置 DeepL API Key"/>
+            <action id="CodeforcesTrainer.ClearDeepLKey" class="local.codeforces.trainer.TrainerCommandAction$ClearDeepLKey" text="清除 DeepL API Key"/>
+            <separator/>
+            <action id="CodeforcesTrainer.SetSession" class="local.codeforces.trainer.TrainerCommandAction$SetSession" text="设置登录会话"/>
+            <action id="CodeforcesTrainer.ImportSession" class="local.codeforces.trainer.TrainerCommandAction$ImportSession" text="从剪贴板导入登录会话"/>
+            <action id="CodeforcesTrainer.ClearSession" class="local.codeforces.trainer.TrainerCommandAction$ClearSession" text="清除登录会话"/>
+        </group>
+    </actions>
+</idea-plugin>

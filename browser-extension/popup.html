@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 340px; margin: 0; padding: 18px; font: 14px/1.5 "Segoe UI", sans-serif; color: #202124; }
+    h1 { margin: 0 0 12px; font-size: 18px; }
+    p { color: #5f6368; }
+    input { box-sizing: border-box; width: 100%; padding: 9px; border: 1px solid #dadce0; border-radius: 6px; }
+    button { margin-top: 10px; width: 100%; padding: 9px; border: 0; border-radius: 6px; color: white; background: #1769d2; cursor: pointer; }
+    #status { min-height: 22px; margin-top: 12px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>Codeforces Trainer Bridge</h1>
+  <p>粘贴 VS Code 或 CLion 中“复制浏览器桥接令牌”命令生成的令牌。</p>
+  <input id="token" type="password" autocomplete="off" placeholder="桥接令牌">
+  <button id="connect">保存并连接</button>
+  <div id="status">正在检查连接…</div>
+  <script src="popup.js"></script>
+</body>
+</html>

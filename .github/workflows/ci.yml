@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:clion
+      - run: node --check media/main.js && node --check media/problem.js && node --check browser-extension/background.js && node --check browser-extension/popup.js && node --check clion/adapter/bridge.js
+      - run: npm run package
